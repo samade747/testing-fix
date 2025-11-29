@@ -16,10 +16,12 @@ QDRANT_COLLECTION_NAME = os.getenv("QDRANT_COLLECTION_NAME", "calcu_book")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 BOOK_DOCS_PATH = "../book/docs" # Path relative to backend/
 
+import httpx # Added for explicit http client configuration
+
 # Initialize clients (will fail if dependencies are not installed)
 try:
-    client = QdrantClient(url=QDRANT_HOST, api_key=QDRANT_API_KEY)
-    openai_client = OpenAI(api_key=OPENAI_API_KEY)
+    client = QdrantClient(host=QDRANT_HOST, api_key=QDRANT_API_KEY)
+    openai_client = OpenAI(api_key=OPENAI_API_KEY, http_client=httpx.Client())
 except Exception as e:
     print(f"Failed to initialize clients. Ensure Qdrant and OpenAI dependencies are installed and environment variables are set: {e}")
     client = None

@@ -8,14 +8,15 @@ module.exports = function (context, options) {
           "devServer.proxy": "replace"
         },
         devServer: {
-          proxy: {
-            "/api": {
+          proxy: [
+            {
+              context: ["/api"],
               target: "http://localhost:8000",
               secure: false,
               changeOrigin: true,
               logLevel: "debug",
             },
-          },
+          ],
         },
       };
     },
